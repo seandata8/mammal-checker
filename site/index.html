@@ -4,18 +4,230 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Mammal Quiz photo check</title>
 <style>
-  body { margin:0; background:#F4EFE3; color:#2B2A26; font:17px/1.5 -apple-system, system-ui, sans-serif; }
-  main { max-width:640px; margin:0 auto; padding:36px 22px; }
-  h1 { font:600 28px Georgia, serif; margin:0 0 8px; color:#2F4A3A; }
-  p { color:#6F6858; margin:0 0 24px; }
-  ul { list-style:none; padding:0; margin:0; }
-  li { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:14px 16px;
-        margin-bottom:10px; background:#FBF8F0; border:1px solid #D8CFBC; border-radius:8px; }
-  a { font:600 19px Georgia, serif; color:#2F4A3A; }
-  span { color:#6F6858; font-size:15px; }
-</style></head><body><main>
-<h1>Mammal Quiz photo check</h1>
-<p>New photos for the quiz, in batches. Open a batch, tick <b>Wrong animal</b> under any photo that
-isn’t the animal named, then press <b>Make message</b> and send the message back.</p>
-<ul><li><a href="batch-1.html">Batch 1</a><span>12 photos · 2026-12-10</span></li></ul>
-</main></body></html>
+  :root { --bg:#F4EFE3; --plate:#FBF8F0; --ink:#2B2A26; --muted:#6F6858; --rule:#D8CFBC;
+          --accent:#2F4A3A; --bad:#A4452C; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system, system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--rule);
+           padding:16px 20px 14px; }
+  h1 { margin:0 0 4px; font:600 22px Georgia, serif; }
+  h1 .total { font-weight:400; color:var(--muted); }
+  header p { margin:0 0 12px; color:var(--muted); }
+  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  button { font:600 15px system-ui, sans-serif; padding:10px 18px; border-radius:6px; border:1.5px solid var(--accent);
+           background:var(--accent); color:#fff; cursor:pointer; }
+  button.secondary { background:transparent; color:var(--accent); }
+  .count { color:var(--muted); }
+  #message { display:none; margin-top:12px; }
+  #message textarea { width:100%; min-height:120px; font:14px/1.4 ui-monospace, monospace; padding:10px;
+                      border:1px solid var(--rule); border-radius:6px; background:var(--plate); color:var(--ink); }
+  main { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; padding:20px; max-width:1100px; margin:0 auto; }
+  @media (max-width:820px) { main { grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:520px) { main { grid-template-columns:1fr; } }
+  .card { margin:0; background:var(--plate); border:1px solid var(--rule); border-radius:8px; padding:8px; }
+  .card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:4px; }
+  figcaption { padding:8px 4px 2px; }
+  .name { font:600 17px Georgia, serif; }
+  .num { color:var(--muted); }
+  .latin { font:italic 14px Georgia, serif; color:var(--muted); }
+  .credit { font-size:12px; color:var(--muted); margin:4px 0 8px; }
+  .credit a { color:var(--muted); }
+  .wrong { display:flex; gap:8px; align-items:center; cursor:pointer; font-weight:600; color:var(--bad); }
+  .wrong input { width:20px; height:20px; accent-color:var(--bad); }
+  .note { display:none; width:100%; margin-top:8px; padding:7px 9px; border:1px solid var(--rule); border-radius:5px;
+          font:14px system-ui, sans-serif; background:#fff; }
+  .card.is-wrong { border-color:var(--bad); box-shadow:0 0 0 2px var(--bad) inset; }
+  .card.is-wrong .note { display:block; }
+</style></head><body>
+<header>
+  <h1>Mammal Quiz photo check <span class="total">· 12 photos</span></h1>
+  <p>Tick <b>Wrong animal</b> under any photo that isn't the animal named. Tap a photo to see the original.</p>
+  <div class="bar">
+    <button id="make">Make message</button>
+    <span class="count" id="count">None ticked</span>
+  </div>
+  <div id="message">
+    <textarea id="text" readonly></textarea>
+    <div class="bar" style="margin-top:8px">
+      <button id="copy" class="secondary">Copy</button>
+      <span class="count" id="copied"></span>
+    </div>
+  </div>
+</header>
+<main>
+  <figure class="card" data-key="Aepyceros melampus" data-n="1" data-name="Impala">
+    <a href="https://commons.wikimedia.org/wiki/File:Common_impala_(Aepyceros_melampus_melampus)_male_Serengeti.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Aepyceros_melampus.jpg" loading="lazy" decoding="async" alt="Impala"></a>
+    <figcaption>
+      <div class="name"><span class="num">1.</span> Impala</div>
+      <div class="latin">Aepyceros melampus</div>
+      <div class="credit">Photo: Charles J. Sharp · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Syncerus caffer" data-n="2" data-name="African buffalo">
+    <a href="https://commons.wikimedia.org/wiki/File:African_buffalo_(Syncerus_caffer_caffer)_male_with_cattle_egret.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Syncerus_caffer.jpg" loading="lazy" decoding="async" alt="African buffalo"></a>
+    <figcaption>
+      <div class="name"><span class="num">2.</span> African buffalo</div>
+      <div class="latin">Syncerus caffer</div>
+      <div class="credit">Photo: Charles J. Sharp · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Giraffa camelopardalis" data-n="3" data-name="Giraffe">
+    <a href="https://commons.wikimedia.org/wiki/File:Rothschild%27s_giraffe_(Giraffa_camelopardalis_rothschildi)_-_Murchison_Falls_National_Park.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Giraffa_camelopardalis.jpg" loading="lazy" decoding="async" alt="Giraffe"></a>
+    <figcaption>
+      <div class="name"><span class="num">3.</span> Giraffe</div>
+      <div class="latin">Giraffa camelopardalis</div>
+      <div class="credit">Photo: Thomas Fuhrmann · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Nanger granti" data-n="4" data-name="Grant&#x27;s gazelle">
+    <a href="https://commons.wikimedia.org/wiki/File:Grant%27s_Gazelle_Closeup.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Nanger_granti.jpg" loading="lazy" decoding="async" alt="Grant&#x27;s gazelle"></a>
+    <figcaption>
+      <div class="name"><span class="num">4.</span> Grant&#x27;s gazelle</div>
+      <div class="latin">Nanger granti</div>
+      <div class="credit">Photo: Susan Adams from Dallas-ish, TX, USA · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Connochaetes taurinus" data-n="5" data-name="Blue wildebeest">
+    <a href="https://commons.wikimedia.org/wiki/File:Blue_Wildebeest_(Connochaetes_taurinus)_male_..._(54142474997).jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Connochaetes_taurinus.jpg" loading="lazy" decoding="async" alt="Blue wildebeest"></a>
+    <figcaption>
+      <div class="name"><span class="num">5.</span> Blue wildebeest</div>
+      <div class="latin">Connochaetes taurinus</div>
+      <div class="credit">Photo: Bernard DUPONT from FRANCE · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Pecari tajacu" data-n="6" data-name="Collared peccary">
+    <a href="https://commons.wikimedia.org/wiki/File:2010-365-28_Pigs!_Pigs!_Pigs!_(4313334110).jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Pecari_tajacu.jpg" loading="lazy" decoding="async" alt="Collared peccary"></a>
+    <figcaption>
+      <div class="name"><span class="num">6.</span> Collared peccary</div>
+      <div class="latin">Pecari tajacu</div>
+      <div class="credit">Photo: cogdogblog · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Loxodonta africana" data-n="7" data-name="African bush elephant">
+    <a href="https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Loxodonta_africana.jpg" loading="lazy" decoding="async" alt="African bush elephant"></a>
+    <figcaption>
+      <div class="name"><span class="num">7.</span> African bush elephant</div>
+      <div class="latin">Loxodonta africana</div>
+      <div class="credit">Photo: Giles Laurent · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Tachyglossus aculeatus" data-n="8" data-name="Short-beaked echidna">
+    <a href="https://commons.wikimedia.org/wiki/File:A_Portrait_of_An_Echidna.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Tachyglossus_aculeatus.jpg" loading="lazy" decoding="async" alt="Short-beaked echidna"></a>
+    <figcaption>
+      <div class="name"><span class="num">8.</span> Short-beaked echidna</div>
+      <div class="latin">Tachyglossus aculeatus</div>
+      <div class="credit">Photo: gabecollett · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Papio anubis" data-n="9" data-name="Olive baboon">
+    <a href="https://commons.wikimedia.org/wiki/File:Baboon,_Kafa,_Ethiopia_(11267673576).jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Papio_anubis.jpg" loading="lazy" decoding="async" alt="Olive baboon"></a>
+    <figcaption>
+      <div class="name"><span class="num">9.</span> Olive baboon</div>
+      <div class="latin">Papio anubis</div>
+      <div class="credit">Photo: Rod Waddington from Kergunyah, Australia · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Procolobus kirkii" data-n="10" data-name="Zanzibar red colobus">
+    <a href="https://commons.wikimedia.org/wiki/File:Colobo_rojo_de_Zanz%C3%ADbar_(Piliocolobus_kirkii),_parque_nacional_de_la_Bah%C3%ADa_Jozani_Chwaka,_Zanz%C3%ADbar,_Tanzania,_2024-06-02,_DD_05.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Procolobus_kirkii.jpg" loading="lazy" decoding="async" alt="Zanzibar red colobus"></a>
+    <figcaption>
+      <div class="name"><span class="num">10.</span> Zanzibar red colobus</div>
+      <div class="latin">Procolobus kirkii</div>
+      <div class="credit">Photo: Diego Delso · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Rattus villosissimus" data-n="11" data-name="Long-haired rat">
+    <a href="https://www.inaturalist.org/photos/88995410" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Rattus_villosissimus.jpg" loading="lazy" decoding="async" alt="Long-haired rat"></a>
+    <figcaption>
+      <div class="name"><span class="num">11.</span> Long-haired rat</div>
+      <div class="latin">Rattus villosissimus</div>
+      <div class="credit">Photo: dhfischer · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Ellobius talpinus" data-n="12" data-name="Northern mole vole">
+    <a href="https://commons.wikimedia.org/wiki/File:Ellobius_talpinus_100879740.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Ellobius_talpinus.jpg" loading="lazy" decoding="async" alt="Northern mole vole"></a>
+    <figcaption>
+      <div class="name"><span class="num">12.</span> Northern mole vole</div>
+      <div class="latin">Ellobius talpinus</div>
+      <div class="credit">Photo: Alexandra Kaganova · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+</main>
+<script>
+  const STORE = 'mammal-photo-check:' + document.title;
+  const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+  const cards = [...document.querySelectorAll('.card')];
+  function save() {
+    const s = {};
+    cards.forEach(c => {
+      const box = c.querySelector('input[type=checkbox]');
+      if (box.checked) s[c.dataset.key] = c.querySelector('.note').value;
+    });
+    localStorage.setItem(STORE, JSON.stringify(s));
+    const n = Object.keys(s).length;
+    document.getElementById('count').textContent = n ? n + ' ticked as wrong' : 'None ticked';
+  }
+  cards.forEach(c => {
+    const box = c.querySelector('input[type=checkbox]'), note = c.querySelector('.note');
+    if (c.dataset.key in saved) { box.checked = true; note.value = saved[c.dataset.key]; c.classList.add('is-wrong'); }
+    box.addEventListener('change', () => { c.classList.toggle('is-wrong', box.checked); save(); });
+    note.addEventListener('input', save);
+  });
+  save();
+  document.getElementById('make').addEventListener('click', () => {
+    const wrong = cards.filter(c => c.querySelector('input[type=checkbox]').checked);
+    let msg;
+    if (!wrong.length) msg = 'I checked all ' + cards.length + ' photos in "' + document.title + '" and they all look right.';
+    else {
+      msg = 'Photos that look wrong in "' + document.title + '":\n' + wrong.map(c => {
+        const note = c.querySelector('.note').value.trim();
+        return '- ' + c.dataset.n + '. ' + c.dataset.name + ' (' + c.dataset.key + ')' + (note ? ': ' + note : '');
+      }).join('\n');
+    }
+    document.getElementById('text').value = msg;
+    document.getElementById('message').style.display = 'block';
+    document.getElementById('copied').textContent = '';
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const t = document.getElementById('text');
+    try { await navigator.clipboard.writeText(t.value); }
+    catch (e) { t.select(); document.execCommand('copy'); }
+    document.getElementById('copied').textContent = 'Copied. Paste it into a message.';
+  });
+</script>
+</body></html>
