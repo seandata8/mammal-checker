@@ -25,7 +25,7 @@
   @media (max-width:820px) { main { grid-template-columns:repeat(2, 1fr); } }
   @media (max-width:520px) { main { grid-template-columns:1fr; } }
   .card { margin:0; background:var(--plate); border:1px solid var(--rule); border-radius:8px; padding:8px; }
-  .card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:4px; }
+  .card img { width:100%; aspect-ratio:4/3; object-fit:contain; background:#2B2A26; display:block; border-radius:4px; }
   figcaption { padding:8px 4px 2px; }
   .name { font:600 17px Georgia, serif; }
   .num { color:var(--muted); }
@@ -40,7 +40,7 @@
   .card.is-wrong .note { display:block; }
 </style></head><body>
 <header>
-  <h1>Mammal Quiz photo check <span class="total">· 12 photos</span></h1>
+  <h1>Mammal Quiz photo check <span class="total">· 22 photos</span></h1>
   <p>Tick <b>Wrong animal</b> under any photo that isn't the animal named. Tap a photo to see the original.</p>
   <div class="bar">
     <button id="make">Make message</button>
@@ -183,6 +183,116 @@
       <div class="name"><span class="num">12.</span> Northern mole vole</div>
       <div class="latin">Ellobius talpinus</div>
       <div class="credit">Photo: Alexandra Kaganova · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Sphiggurus mexicanus" data-n="13" data-name="Mexican hairy dwarf porcupine">
+    <a href="https://commons.wikimedia.org/wiki/File:Coendou_mexicanus_278005388.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Sphiggurus_mexicanus.jpg" loading="lazy" decoding="async" alt="Mexican hairy dwarf porcupine"></a>
+    <figcaption>
+      <div class="name"><span class="num">13.</span> Mexican hairy dwarf porcupine</div>
+      <div class="latin">Sphiggurus mexicanus</div>
+      <div class="credit">Photo: Diana Fuentes · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Santamartamys rufodorsalis" data-n="14" data-name="Santamartamys">
+    <a href="https://commons.wikimedia.org/wiki/File:Santamartamys_rufodorsalis.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Santamartamys_rufodorsalis.jpg" loading="lazy" decoding="async" alt="Santamartamys"></a>
+    <figcaption>
+      <div class="name"><span class="num">14.</span> Santamartamys</div>
+      <div class="latin">Santamartamys rufodorsalis</div>
+      <div class="credit">Photo: ProAves Colombia · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Daubentonia madagascariensis" data-n="15" data-name="Aye-aye">
+    <a href="https://www.inaturalist.org/photos/658753882" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Daubentonia_madagascariensis.jpg" loading="lazy" decoding="async" alt="Aye-aye"></a>
+    <figcaption>
+      <div class="name"><span class="num">15.</span> Aye-aye</div>
+      <div class="latin">Daubentonia madagascariensis</div>
+      <div class="credit">Photo: Barry Stewart · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Chiropotes satanas" data-n="16" data-name="Black bearded saki">
+    <a href="https://commons.wikimedia.org/wiki/File:Chiropotes_satanas_(black_bearded_saki).jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Chiropotes_satanas.jpg" loading="lazy" decoding="async" alt="Black bearded saki"></a>
+    <figcaption>
+      <div class="name"><span class="num">16.</span> Black bearded saki</div>
+      <div class="latin">Chiropotes satanas</div>
+      <div class="credit">Photo: Miguelrangeljr · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Callicebus caquetensis" data-n="17" data-name="Caquetá titi">
+    <a href="https://commons.wikimedia.org/wiki/File:Plecturocebus_caquetensis_552278367.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Callicebus_caquetensis.jpg" loading="lazy" decoding="async" alt="Caquetá titi"></a>
+    <figcaption>
+      <div class="name"><span class="num">17.</span> Caquetá titi</div>
+      <div class="latin">Callicebus caquetensis</div>
+      <div class="credit">Photo: Jacob Saucier · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>, cropped</div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Saimiri oerstedii" data-n="18" data-name="Central American squirrel monkey">
+    <a href="https://www.inaturalist.org/photos/602502486" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Saimiri_oerstedii.jpg" loading="lazy" decoding="async" alt="Central American squirrel monkey"></a>
+    <figcaption>
+      <div class="name"><span class="num">18.</span> Central American squirrel monkey</div>
+      <div class="latin">Saimiri oerstedii</div>
+      <div class="credit">Photo: Sebastian Serna Muñoz · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Cephalopachus bancanus" data-n="19" data-name="Horsfield&#x27;s tarsier">
+    <a href="https://www.inaturalist.org/photos/58240642" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Cephalopachus_bancanus.jpg" loading="lazy" decoding="async" alt="Horsfield&#x27;s tarsier"></a>
+    <figcaption>
+      <div class="name"><span class="num">19.</span> Horsfield&#x27;s tarsier</div>
+      <div class="latin">Cephalopachus bancanus</div>
+      <div class="credit">Photo: Jim Moore · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Indri indri" data-n="20" data-name="Indri">
+    <a href="https://www.inaturalist.org/photos/8944918" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Indri_indri.jpg" loading="lazy" decoding="async" alt="Indri"></a>
+    <figcaption>
+      <div class="name"><span class="num">20.</span> Indri</div>
+      <div class="latin">Indri indri</div>
+      <div class="credit">Photo: Photographer unknown · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Cercopithecus mona" data-n="21" data-name="Mona monkey">
+    <a href="https://commons.wikimedia.org/wiki/File:Mona_monkey_-_Grand_Etang_Lake_-_Grenada_-_2.jpg" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Cercopithecus_mona.jpg" loading="lazy" decoding="async" alt="Mona monkey"></a>
+    <figcaption>
+      <div class="name"><span class="num">21.</span> Mona monkey</div>
+      <div class="latin">Cercopithecus mona</div>
+      <div class="credit">Photo: Rosa Pineda · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <input class="note" type="text" placeholder="What is it? (optional)">
+    </figcaption>
+  </figure>
+  <figure class="card" data-key="Perodicticus potto" data-n="22" data-name="Potto">
+    <a href="https://www.inaturalist.org/photos/635601557" target="_blank" rel="noopener" title="Open the original photo">
+      <img src="photos/Perodicticus_potto.jpg" loading="lazy" decoding="async" alt="Potto"></a>
+    <figcaption>
+      <div class="name"><span class="num">22.</span> Potto</div>
+      <div class="latin">Perodicticus potto</div>
+      <div class="credit">Photo: Philippe Hornus · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
       <label class="wrong"><input type="checkbox"> Wrong animal</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
