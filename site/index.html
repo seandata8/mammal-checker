@@ -38,10 +38,12 @@
           font:14px system-ui, sans-serif; background:#fff; }
   .card.is-wrong { border-color:var(--bad); box-shadow:0 0 0 2px var(--bad) inset; }
   .card.is-wrong .note { display:block; }
+  footer { text-align:center; padding:8px 20px 28px; font-size:14px; }
+  footer a { color:var(--muted); }
 </style></head><body>
 <header>
   <h1>Mammal Quiz photo check <span class="total">· 106 photos</span></h1>
-  <p>Tick <b>Wrong animal</b> under any photo that isn't the animal named. Tap a photo to see the original.</p>
+  <p>Tick <b>Wrong animal</b> under any photo that isn't the animal named.</p>
   <div class="bar">
     <button id="make">Make message</button>
     <span class="count" id="count">None ticked</span>
@@ -1116,6 +1118,7 @@
     </figcaption>
   </figure>
 </main>
+<footer><a href="credits.html">Photo credits</a></footer>
 <script>
   const STORE = 'mammal-photo-check:' + document.title;
   const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
