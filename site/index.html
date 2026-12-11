@@ -5,7 +5,7 @@
 <title>Mammal Quiz photo check</title>
 <style>
   :root { --bg:#F4EFE3; --plate:#FBF8F0; --ink:#2B2A26; --muted:#6F6858; --rule:#D8CFBC;
-          --accent:#2F4A3A; --bad:#A4452C; }
+          --accent:#2F4A3A; --bad:#A4452C; --ai:#B07A1E; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system, system-ui, sans-serif; }
   header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--rule);
@@ -34,16 +34,20 @@
   .credit a { color:var(--muted); }
   .wrong { display:flex; gap:8px; align-items:center; cursor:pointer; font-weight:600; color:var(--bad); }
   .wrong input { width:20px; height:20px; accent-color:var(--bad); }
+  .ai { display:flex; gap:8px; align-items:center; cursor:pointer; font-weight:600; color:var(--ai); margin-top:6px; }
+  .ai input { width:20px; height:20px; accent-color:var(--ai); }
   .note { display:none; width:100%; margin-top:8px; padding:7px 9px; border:1px solid var(--rule); border-radius:5px;
           font:14px system-ui, sans-serif; background:#fff; }
   .card.is-wrong { border-color:var(--bad); box-shadow:0 0 0 2px var(--bad) inset; }
-  .card.is-wrong .note { display:block; }
+  .card.is-ai { border-color:var(--ai); box-shadow:0 0 0 2px var(--ai) inset; }
+  .card.is-wrong .note, .card.is-ai .note { display:block; }
   footer { text-align:center; padding:8px 20px 28px; font-size:14px; }
   footer a { color:var(--muted); }
 </style></head><body>
 <header>
   <h1>Mammal Quiz photo check <span class="total">· 129 photos</span></h1>
-  <p>Tick <b>Wrong animal</b> under any photo that isn't the animal named.</p>
+  <p>Tick <b>Wrong animal</b> under any photo that isn't the animal named, and <b>AI image</b> under any
+     that looks made by a computer.</p>
   <div class="bar">
     <button id="make">Make message</button>
     <span class="count" id="count">None ticked</span>
@@ -63,7 +67,8 @@
       <div class="name"><span class="num">1.</span> African buffalo</div>
       <div class="latin">Syncerus caffer</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -73,7 +78,8 @@
       <div class="name"><span class="num">2.</span> African bush elephant</div>
       <div class="latin">Loxodonta africana</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -83,7 +89,8 @@
       <div class="name"><span class="num">3.</span> Amazon river dolphin</div>
       <div class="latin">Inia geoffrensis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -93,7 +100,8 @@
       <div class="name"><span class="num">4.</span> Amazonian manatee</div>
       <div class="latin">Trichechus inunguis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -103,7 +111,8 @@
       <div class="name"><span class="num">5.</span> Anoa</div>
       <div class="latin">Bubalus quarlesi</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -113,7 +122,8 @@
       <div class="name"><span class="num">6.</span> Antilopine kangaroo</div>
       <div class="latin">Macropus antilopinus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -123,7 +133,8 @@
       <div class="name"><span class="num">7.</span> Aye-aye</div>
       <div class="latin">Daubentonia madagascariensis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -133,7 +144,8 @@
       <div class="name"><span class="num">8.</span> Baluchistan pygmy jerboa</div>
       <div class="latin">Salpingotulus michaelis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -143,7 +155,8 @@
       <div class="name"><span class="num">9.</span> Banded mongoose</div>
       <div class="latin">Mungos mungo</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -153,7 +166,8 @@
       <div class="name"><span class="num">10.</span> Beech marten</div>
       <div class="latin">Martes foina</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -163,7 +177,8 @@
       <div class="name"><span class="num">11.</span> Bennett&#x27;s tree-kangaroo</div>
       <div class="latin">Dendrolagus bennettianus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -173,7 +188,8 @@
       <div class="name"><span class="num">12.</span> Bharal</div>
       <div class="latin">Pseudois nayaur</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -183,7 +199,8 @@
       <div class="name"><span class="num">13.</span> Black bearded saki</div>
       <div class="latin">Chiropotes satanas</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -193,7 +210,8 @@
       <div class="name"><span class="num">14.</span> Black wallaroo</div>
       <div class="latin">Macropus bernardus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -203,7 +221,8 @@
       <div class="name"><span class="num">15.</span> Blue wildebeest</div>
       <div class="latin">Connochaetes taurinus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -213,7 +232,8 @@
       <div class="name"><span class="num">16.</span> Bongo</div>
       <div class="latin">Tragelaphus eurycerus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -223,7 +243,8 @@
       <div class="name"><span class="num">17.</span> Brazilian gracile opossum</div>
       <div class="latin">Gracilinanus microtarsus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -233,7 +254,8 @@
       <div class="name"><span class="num">18.</span> Brown hyena</div>
       <div class="latin">Hyaena brunnea</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -243,7 +265,8 @@
       <div class="name"><span class="num">19.</span> Brown-throated sloth</div>
       <div class="latin">Bradypus variegatus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -253,7 +276,8 @@
       <div class="name"><span class="num">20.</span> Caquetá titi</div>
       <div class="latin">Callicebus caquetensis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -263,7 +287,8 @@
       <div class="name"><span class="num">21.</span> Caspian seal</div>
       <div class="latin">Pusa caspica</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -273,7 +298,8 @@
       <div class="name"><span class="num">22.</span> Cat</div>
       <div class="latin">Felis catus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -283,7 +309,8 @@
       <div class="name"><span class="num">23.</span> Central American squirrel monkey</div>
       <div class="latin">Saimiri oerstedii</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -293,7 +320,8 @@
       <div class="name"><span class="num">24.</span> Chinese pangolin</div>
       <div class="latin">Manis pentadactyla</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -303,7 +331,8 @@
       <div class="name"><span class="num">25.</span> Collared peccary</div>
       <div class="latin">Pecari tajacu</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -313,7 +342,8 @@
       <div class="name"><span class="num">26.</span> Common brushtail possum</div>
       <div class="latin">Trichosurus vulpecula</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -323,7 +353,8 @@
       <div class="name"><span class="num">27.</span> Common spotted cuscus</div>
       <div class="latin">Spilocuscus maculatus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -333,7 +364,8 @@
       <div class="name"><span class="num">28.</span> Costero</div>
       <div class="latin">Sotalia guianensis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -343,7 +375,8 @@
       <div class="name"><span class="num">29.</span> Crab-eating mongoose</div>
       <div class="latin">Herpestes urva</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -353,7 +386,8 @@
       <div class="name"><span class="num">30.</span> Cuban solenodon</div>
       <div class="latin">Solenodon cubanus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -363,7 +397,8 @@
       <div class="name"><span class="num">31.</span> Derby&#x27;s woolly opossum</div>
       <div class="latin">Caluromys derbianus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -373,7 +408,8 @@
       <div class="name"><span class="num">32.</span> Dhole</div>
       <div class="latin">Cuon alpinus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -383,7 +419,8 @@
       <div class="name"><span class="num">33.</span> Doria&#x27;s tree-kangaroo</div>
       <div class="latin">Dendrolagus dorianus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -393,7 +430,8 @@
       <div class="name"><span class="num">34.</span> Dromedary</div>
       <div class="latin">Camelus dromedarius</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -403,7 +441,8 @@
       <div class="name"><span class="num">35.</span> Dusky pademelon</div>
       <div class="latin">Thylogale brunii</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -413,7 +452,8 @@
       <div class="name"><span class="num">36.</span> Dusky shrew opossum</div>
       <div class="latin">Caenolestes fuliginosus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -423,7 +463,8 @@
       <div class="name"><span class="num">37.</span> Eurasian lynx</div>
       <div class="latin">Lynx lynx</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -433,7 +474,8 @@
       <div class="name"><span class="num">38.</span> European polecat</div>
       <div class="latin">Mustela putorius</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -443,7 +485,8 @@
       <div class="name"><span class="num">39.</span> Falanouc</div>
       <div class="latin">Eupleres goudotii</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -453,7 +496,8 @@
       <div class="name"><span class="num">40.</span> Four-toed elephant shrew</div>
       <div class="latin">Petrodromus tetradactylus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -463,7 +507,8 @@
       <div class="name"><span class="num">41.</span> Giraffe</div>
       <div class="latin">Giraffa camelopardalis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -473,7 +518,8 @@
       <div class="name"><span class="num">42.</span> Grant&#x27;s gazelle</div>
       <div class="latin">Nanger granti</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -483,7 +529,8 @@
       <div class="name"><span class="num">43.</span> Gray four-eyed opossum</div>
       <div class="latin">Philander opossum</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -493,7 +540,8 @@
       <div class="name"><span class="num">44.</span> Greater bilby</div>
       <div class="latin">Macrotis lagotis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -503,7 +551,8 @@
       <div class="name"><span class="num">45.</span> Greater glider</div>
       <div class="latin">Petauroides volans</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -513,7 +562,8 @@
       <div class="name"><span class="num">46.</span> Ground pangolin</div>
       <div class="latin">Manis temminckii</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -523,7 +573,8 @@
       <div class="name"><span class="num">47.</span> Harbour porpoise</div>
       <div class="latin">Phocoena phocoena</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -533,7 +584,8 @@
       <div class="name"><span class="num">48.</span> Himalayan goral</div>
       <div class="latin">Naemorhedus goral</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -543,7 +595,8 @@
       <div class="name"><span class="num">49.</span> Honey possum</div>
       <div class="latin">Tarsipes rostratus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -553,7 +606,8 @@
       <div class="name"><span class="num">50.</span> Hooded seal</div>
       <div class="latin">Cystophora cristata</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -563,7 +617,8 @@
       <div class="name"><span class="num">51.</span> Horsfield&#x27;s tarsier</div>
       <div class="latin">Cephalopachus bancanus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -573,7 +628,8 @@
       <div class="name"><span class="num">52.</span> Hourglass dolphin</div>
       <div class="latin">Lagenorhynchus cruciger</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -583,7 +639,8 @@
       <div class="name"><span class="num">53.</span> Ili pika</div>
       <div class="latin">Ochotona iliensis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -593,7 +650,8 @@
       <div class="name"><span class="num">54.</span> Impala</div>
       <div class="latin">Aepyceros melampus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -603,7 +661,8 @@
       <div class="name"><span class="num">55.</span> Indri</div>
       <div class="latin">Indri indri</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -613,7 +672,8 @@
       <div class="name"><span class="num">56.</span> Jaguar</div>
       <div class="latin">Panthera onca</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -623,7 +683,8 @@
       <div class="name"><span class="num">57.</span> Javan rhinoceros</div>
       <div class="latin">Rhinoceros sondaicus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -633,7 +694,8 @@
       <div class="name"><span class="num">58.</span> Kipunji</div>
       <div class="latin">Rungwecebus kipunji</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -643,7 +705,8 @@
       <div class="name"><span class="num">59.</span> Large treeshrew</div>
       <div class="latin">Tupaia tana</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -653,7 +716,8 @@
       <div class="name"><span class="num">60.</span> Leopard</div>
       <div class="latin">Panthera pardus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -663,7 +727,8 @@
       <div class="name"><span class="num">61.</span> Long-eared hedgehog</div>
       <div class="latin">Hemiechinus auritus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -673,7 +738,8 @@
       <div class="name"><span class="num">62.</span> Long-haired rat</div>
       <div class="latin">Rattus villosissimus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -683,7 +749,8 @@
       <div class="name"><span class="num">63.</span> Long-nosed bandicoot</div>
       <div class="latin">Perameles nasuta</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -693,7 +760,8 @@
       <div class="name"><span class="num">64.</span> Long-nosed potoroo</div>
       <div class="latin">Potorous tridactylus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -703,7 +771,8 @@
       <div class="name"><span class="num">65.</span> Lumholtz&#x27;s tree-kangaroo</div>
       <div class="latin">Dendrolagus lumholtzi</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -713,7 +782,8 @@
       <div class="name"><span class="num">66.</span> Lutrine opossum</div>
       <div class="latin">Lutreolina crassicaudata</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -723,7 +793,8 @@
       <div class="name"><span class="num">67.</span> Malayan civet</div>
       <div class="latin">Viverra tangalunga</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -733,7 +804,8 @@
       <div class="name"><span class="num">68.</span> Manchurian hare</div>
       <div class="latin">Lepus mandshuricus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -743,7 +815,8 @@
       <div class="name"><span class="num">69.</span> Maned sloth</div>
       <div class="latin">Bradypus torquatus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -753,7 +826,8 @@
       <div class="name"><span class="num">70.</span> Marbled cat</div>
       <div class="latin">Pardofelis marmorata</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -763,7 +837,8 @@
       <div class="name"><span class="num">71.</span> Mediterranean water shrew</div>
       <div class="latin">Neomys anomalus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -773,7 +848,8 @@
       <div class="name"><span class="num">72.</span> Mexican hairy dwarf porcupine</div>
       <div class="latin">Sphiggurus mexicanus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -783,7 +859,8 @@
       <div class="name"><span class="num">73.</span> Mona monkey</div>
       <div class="latin">Cercopithecus mona</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -793,7 +870,8 @@
       <div class="name"><span class="num">74.</span> Moonrat</div>
       <div class="latin">Echinosorex gymnura</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -803,7 +881,8 @@
       <div class="name"><span class="num">75.</span> Namib round-eared sengi</div>
       <div class="latin">Macroscelides flavicaudatus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -813,7 +892,8 @@
       <div class="name"><span class="num">76.</span> Narwhal</div>
       <div class="latin">Monodon monoceros</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -823,7 +903,8 @@
       <div class="name"><span class="num">77.</span> Nicobar treeshrew</div>
       <div class="latin">Tupaia nicobarica</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -833,7 +914,8 @@
       <div class="name"><span class="num">78.</span> Northern bottlenose whale</div>
       <div class="latin">Hyperoodon ampullatus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -843,7 +925,8 @@
       <div class="name"><span class="num">79.</span> Northern brushtail possum</div>
       <div class="latin">Trichosurus arnhemensis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -853,7 +936,8 @@
       <div class="name"><span class="num">80.</span> Northern mole vole</div>
       <div class="latin">Ellobius talpinus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -863,7 +947,8 @@
       <div class="name"><span class="num">81.</span> Northern tamandua</div>
       <div class="latin">Tamandua mexicana</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -873,7 +958,8 @@
       <div class="name"><span class="num">82.</span> Olive baboon</div>
       <div class="latin">Papio anubis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -883,7 +969,8 @@
       <div class="name"><span class="num">83.</span> Pen-tailed treeshrew</div>
       <div class="latin">Ptilocercus lowii</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -893,7 +980,8 @@
       <div class="name"><span class="num">84.</span> Plains zebra</div>
       <div class="latin">Equus quagga</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -903,7 +991,8 @@
       <div class="name"><span class="num">85.</span> Potto</div>
       <div class="latin">Perodicticus potto</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -913,7 +1002,8 @@
       <div class="name"><span class="num">86.</span> Purple-necked rock-wallaby</div>
       <div class="latin">Petrogale purpureicollis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -923,7 +1013,8 @@
       <div class="name"><span class="num">87.</span> Pygmy killer whale</div>
       <div class="latin">Feresa attenuata</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -933,7 +1024,8 @@
       <div class="name"><span class="num">88.</span> Pygmy sperm whale</div>
       <div class="latin">Kogia breviceps</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -943,7 +1035,8 @@
       <div class="name"><span class="num">89.</span> Pygmy tarsier</div>
       <div class="latin">Tarsius pumilus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -953,7 +1046,8 @@
       <div class="name"><span class="num">90.</span> Pygmy treeshrew</div>
       <div class="latin">Tupaia minor</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -963,7 +1057,8 @@
       <div class="name"><span class="num">91.</span> Red fox</div>
       <div class="latin">Vulpes vulpes</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -973,7 +1068,8 @@
       <div class="name"><span class="num">92.</span> Red wolf</div>
       <div class="latin">Canis rufus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -983,7 +1079,8 @@
       <div class="name"><span class="num">93.</span> Red-shanked douc</div>
       <div class="latin">Pygathrix nemaeus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -993,7 +1090,8 @@
       <div class="name"><span class="num">94.</span> Royle&#x27;s pika</div>
       <div class="latin">Ochotona roylei</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1003,7 +1101,8 @@
       <div class="name"><span class="num">95.</span> Sable</div>
       <div class="latin">Martes zibellina</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1013,7 +1112,8 @@
       <div class="name"><span class="num">96.</span> Saiga antelope</div>
       <div class="latin">Saiga tatarica</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1023,7 +1123,8 @@
       <div class="name"><span class="num">97.</span> Santamartamys</div>
       <div class="latin">Santamartamys rufodorsalis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1033,7 +1134,8 @@
       <div class="name"><span class="num">98.</span> Saola</div>
       <div class="latin">Pseudoryx nghetinhensis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1043,7 +1145,8 @@
       <div class="name"><span class="num">99.</span> Sheep</div>
       <div class="latin">Ovis aries</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1053,7 +1156,8 @@
       <div class="name"><span class="num">100.</span> Short-beaked echidna</div>
       <div class="latin">Tachyglossus aculeatus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1063,7 +1167,8 @@
       <div class="name"><span class="num">101.</span> Short-eared dog</div>
       <div class="latin">Atelocynus microtis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1073,7 +1178,8 @@
       <div class="name"><span class="num">102.</span> Siberian weasel</div>
       <div class="latin">Mustela sibirica</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1083,7 +1189,8 @@
       <div class="name"><span class="num">103.</span> Silky anteater</div>
       <div class="latin">Cyclopes didactylus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1093,7 +1200,8 @@
       <div class="name"><span class="num">104.</span> Sir David&#x27;s long-beaked echidna</div>
       <div class="latin">Zaglossus attenboroughi</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1103,7 +1211,8 @@
       <div class="name"><span class="num">105.</span> Southern marsupial mole</div>
       <div class="latin">Notoryctes typhlops</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1113,7 +1222,8 @@
       <div class="name"><span class="num">106.</span> Southern tamandua</div>
       <div class="latin">Tamandua tetradactyla</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1123,7 +1233,8 @@
       <div class="name"><span class="num">107.</span> Southern three-banded armadillo</div>
       <div class="latin">Tolypeutes matacus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1133,7 +1244,8 @@
       <div class="name"><span class="num">108.</span> Spix&#x27;s night monkey</div>
       <div class="latin">Aotus vociferans</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1143,7 +1255,8 @@
       <div class="name"><span class="num">109.</span> Squirrel glider</div>
       <div class="latin">Petaurus norfolcensis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1153,7 +1266,8 @@
       <div class="name"><span class="num">110.</span> Steppe polecat</div>
       <div class="latin">Mustela eversmanii</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1163,7 +1277,8 @@
       <div class="name"><span class="num">111.</span> Striped hyena</div>
       <div class="latin">Hyaena hyaena</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1173,7 +1288,8 @@
       <div class="name"><span class="num">112.</span> Sumatran striped rabbit</div>
       <div class="latin">Nesolagus netscheri</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1183,7 +1299,8 @@
       <div class="name"><span class="num">113.</span> Sun bear</div>
       <div class="latin">Helarctos malayanus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1193,7 +1310,8 @@
       <div class="name"><span class="num">114.</span> Sunda flying lemur</div>
       <div class="latin">Galeopterus variegatus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1203,7 +1321,8 @@
       <div class="name"><span class="num">115.</span> Sunda pangolin</div>
       <div class="latin">Manis javanica</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1213,7 +1332,8 @@
       <div class="name"><span class="num">116.</span> Tamaraw</div>
       <div class="latin">Bubalus mindorensis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1223,7 +1343,8 @@
       <div class="name"><span class="num">117.</span> Tehuantepec jackrabbit</div>
       <div class="latin">Lepus flavigularis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1233,7 +1354,8 @@
       <div class="name"><span class="num">118.</span> Thomas&#x27;s langur</div>
       <div class="latin">Presbytis thomasi</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1243,7 +1365,8 @@
       <div class="name"><span class="num">119.</span> Three-striped night monkey</div>
       <div class="latin">Aotus trivirgatus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1253,7 +1376,8 @@
       <div class="name"><span class="num">120.</span> Vaquita</div>
       <div class="latin">Phocoena sinus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1263,7 +1387,8 @@
       <div class="name"><span class="num">121.</span> Water opossum</div>
       <div class="latin">Chironectes minimus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1273,7 +1398,8 @@
       <div class="name"><span class="num">122.</span> Western barred bandicoot</div>
       <div class="latin">Perameles bougainville</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1283,7 +1409,8 @@
       <div class="name"><span class="num">123.</span> Western quoll</div>
       <div class="latin">Dasyurus geoffroii</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1293,7 +1420,8 @@
       <div class="name"><span class="num">124.</span> White-footed dunnart</div>
       <div class="latin">Sminthopsis leucopus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1303,7 +1431,8 @@
       <div class="name"><span class="num">125.</span> White-footed tamarin</div>
       <div class="latin">Saguinus leucopus</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1313,7 +1442,8 @@
       <div class="name"><span class="num">126.</span> Yellow-bellied glider</div>
       <div class="latin">Petaurus australis</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1323,7 +1453,8 @@
       <div class="name"><span class="num">127.</span> Yellow-bellied weasel</div>
       <div class="latin">Mustela kathiah</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1333,7 +1464,8 @@
       <div class="name"><span class="num">128.</span> Yellow-spotted rock hyrax</div>
       <div class="latin">Heterohyrax brucei</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1343,7 +1475,8 @@
       <div class="name"><span class="num">129.</span> Zanzibar red colobus</div>
       <div class="latin">Procolobus kirkii</div>
       
-      <label class="wrong"><input type="checkbox"> Wrong animal</label>
+      <label class="wrong"><input type="checkbox" class="is-wrong-box"> Wrong animal</label>
+      <label class="ai"><input type="checkbox" class="is-ai-box"> AI image</label>
       <input class="note" type="text" placeholder="What is it? (optional)">
     </figcaption>
   </figure>
@@ -1353,32 +1486,54 @@
   const STORE = 'mammal-photo-check:' + document.title;
   const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
   const cards = [...document.querySelectorAll('.card')];
+  // each ticked card is saved as {w: wrong animal, ai: AI image, note}; an older save was just
+  // the note of a card ticked wrong
+  const isWrong = c => c.querySelector('.is-wrong-box').checked;
+  const isAi = c => c.querySelector('.is-ai-box').checked;
+  function look(c) {
+    c.classList.toggle('is-wrong', isWrong(c));
+    c.classList.toggle('is-ai', isAi(c) && !isWrong(c));
+    c.querySelector('.note').placeholder = isWrong(c) ? 'What is it? (optional)' : 'What looks off? (optional)';
+  }
   function save() {
     const s = {};
     cards.forEach(c => {
-      const box = c.querySelector('input[type=checkbox]');
-      if (box.checked) s[c.dataset.key] = c.querySelector('.note').value;
+      if (isWrong(c) || isAi(c)) s[c.dataset.key] = {w: isWrong(c), ai: isAi(c), note: c.querySelector('.note').value};
     });
     localStorage.setItem(STORE, JSON.stringify(s));
-    const n = Object.keys(s).length;
-    document.getElementById('count').textContent = n ? n + ' ticked as wrong' : 'None ticked';
+    const w = cards.filter(isWrong).length, a = cards.filter(isAi).length;
+    const parts = [];
+    if (w) parts.push(w + ' wrong animal' + (w > 1 ? 's' : ''));
+    if (a) parts.push(a + ' AI image' + (a > 1 ? 's' : ''));
+    document.getElementById('count').textContent = parts.length ? 'Ticked: ' + parts.join(' · ') : 'None ticked';
   }
   cards.forEach(c => {
-    const box = c.querySelector('input[type=checkbox]'), note = c.querySelector('.note');
-    if (c.dataset.key in saved) { box.checked = true; note.value = saved[c.dataset.key]; c.classList.add('is-wrong'); }
-    box.addEventListener('change', () => { c.classList.toggle('is-wrong', box.checked); save(); });
+    const note = c.querySelector('.note');
+    const v = saved[c.dataset.key];
+    if (v !== undefined) {
+      const o = typeof v === 'string' ? {w: true, ai: false, note: v} : v;
+      c.querySelector('.is-wrong-box').checked = !!o.w;
+      c.querySelector('.is-ai-box').checked = !!o.ai;
+      note.value = o.note || '';
+    }
+    look(c);
+    c.querySelectorAll('input[type=checkbox]').forEach(b => b.addEventListener('change', () => { look(c); save(); }));
     note.addEventListener('input', save);
   });
   save();
+  const line = c => {
+    const note = c.querySelector('.note').value.trim();
+    return '- ' + c.dataset.n + '. ' + c.dataset.name + ' (' + c.dataset.key + ')' + (note ? ': ' + note : '');
+  };
   document.getElementById('make').addEventListener('click', () => {
-    const wrong = cards.filter(c => c.querySelector('input[type=checkbox]').checked);
+    const wrong = cards.filter(isWrong), ai = cards.filter(isAi);
     let msg;
-    if (!wrong.length) msg = 'I checked all ' + cards.length + ' photos in "' + document.title + '" and they all look right.';
+    if (!wrong.length && !ai.length) msg = 'I checked all ' + cards.length + ' photos in "' + document.title + '" and they all look right.';
     else {
-      msg = 'Photos that look wrong in "' + document.title + '":\n' + wrong.map(c => {
-        const note = c.querySelector('.note').value.trim();
-        return '- ' + c.dataset.n + '. ' + c.dataset.name + ' (' + c.dataset.key + ')' + (note ? ': ' + note : '');
-      }).join('\n');
+      const parts = [];
+      if (wrong.length) parts.push('Photos that look wrong in "' + document.title + '":\n' + wrong.map(line).join('\n'));
+      if (ai.length) parts.push('Pictures that look like AI images:\n' + ai.map(line).join('\n'));
+      msg = parts.join('\n\n');
     }
     document.getElementById('text').value = msg;
     document.getElementById('message').style.display = 'block';
